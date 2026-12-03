@@ -15,7 +15,8 @@ def analyze(text, limit=3):
         raise ValueError('Documento sem texto legível.')
     freq = Counter(w for w in words if len(w)>2 and w not in STOP)
     # Preserve paragraph breaks, but join wrapped PDF lines.
-    normalized = re.sub(r'(?<=\w)-\s*\n\s*(?=\w)', '', text)
+    normalized = re.sub(r'(?m)^\s*(?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9][A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9 \t,–-]{8,}|\d+(?:\.\d+)+[ \t]+[^\n.!?]+)\s*$', '', text)
+    normalized = re.sub(r'(?<=\w)-\s*\n\s*(?=\w)', '', normalized)
     normalized = re.sub(r'\n[ \t]*\n+', '\n\n', normalized)
     normalized = re.sub(r'(?<!\n)\n(?!\n)', ' ', normalized)
     normalized = re.sub(r'[ \t]+', ' ', normalized)
@@ -43,4 +44,9 @@ def extract(name,data):
         from pypdf import PdfReader
         from io import BytesIO
         return '\n\n'.join(p.extract_text() or '' for p in PdfReader(BytesIO(data)).pages)
+    if name.lower().endswith('.docx'):
+        from docx import Document
+        from io import BytesIO
+        doc = Document(BytesIO(data))
+        return '\n\n'.join(p.text for p in doc.paragraphs if p.text.strip())
     raise ValueError('Formato não suportado.')

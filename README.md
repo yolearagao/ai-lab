@@ -1,28 +1,19 @@
-# AI Lab — Assistente de documentos
+# AI Lab 2.0 — Assistente de documentos
 
-Protótipo de processamento de linguagem natural baseado em frequência de termos e resumo extrativo, desenvolvido com apoio de IA para estudo e portfólio. Inclui laboratório de engenharia de prompt, sem execução de modelos generativos ou envio a APIs.
+Projeto demonstrativo desenvolvido por Yole Aragão com apoio de IA. Análise estatística independente de API e integração opcional com Google Gemini. PDF textual, TXT e parágrafos DOCX (sem OCR ou tabelas DOCX).
 
-## Recursos
-- Leitura de TXT UTF-8 e PDF com camada textual (até 10 MB).
-- Indicadores de texto, palavras-chave e resumo extrativo.
-- Exportação de relatório e geração de prompts estruturados.
+[Aplicação online](https://ai-lab-yolearagao.streamlit.app/)
 
 ## Executar
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
-```
-No Windows, ative com `.venv\Scripts\activate`.
-
-## Testes
-```bash
 python -m unittest discover -s tests -v
 ```
 
-## Limitações
-Não inclui OCR, autenticação, integração com LLM ou validação semântica. Resumos selecionam frases originais por frequência de termos e podem omitir contexto. Em hospedagem remota, o arquivo é processado no servidor: use somente documentos fictícios ou autorizados. Não publique dados pessoais nem credenciais. O prompt exportado contém o texto do documento; revise antes de enviar a qualquer serviço externo.
+## Gemini
 
-## Evolução planejada
-Integração opcional com LLM via backend seguro, avaliação de respostas e citações de origem. Nenhuma dessas funcionalidades está implementada nesta versão.
+Visitantes usam sua própria chave. Para acesso administrativo, configure `GEMINI_API_KEY` e `ADMIN_PASSWORD` nos Secrets do Streamlit. Sem senha configurada o acesso administrativo permanece bloqueado. Não publique secrets. O modelo é configurável na interface; disponibilidade e custos dependem do projeto Google. Não habilite faturamento sem avaliar custos. A senha não substitui autenticação robusta para produção.
+
+Dados enviados ao Gemini podem ser usados para aprimorar serviços no plano gratuito. Não use documentos confidenciais. Histórico de operações somente na sessão. Resumos estatísticos são heurísticos; resultados generativos precisam de revisão humana.
